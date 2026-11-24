@@ -252,3 +252,7 @@ Not performed: a full Playwright suite, cross-browser matrix, two-account data-i
 - Maps and place data: © OpenStreetMap contributors, available under the ODbL. Geocoding by Nominatim; facility queries by the Overpass API.
 - Icons: Lucide (ISC). Charts: Recharts (MIT). Motion (MIT), GSAP (standard licence), Next.js and React (MIT).
 - No stock photography is used. Plant and recipe cards use typographic plates drawn in CSS and SVG so no unlicensed imagery is presented.
+
+## Engineering guide
+
+[Explore working mechanisms, architecture diagrams and acceptance criteria](ENGINEERING_GUIDE.md). The guide distinguishes documented functionality from proposed improvements and tests that still require execution.
