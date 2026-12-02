@@ -1,5 +1,7 @@
 # LIMITLESS
 
+[![Quality checks](https://github.com/svsramakrishnanaidu-rgb/limitless/actions/workflows/quality.yml/badge.svg)](https://github.com/svsramakrishnanaidu-rgb/limitless/actions/workflows/quality.yml)
+
 **Beyond Boundaries. Towards Better Health.**
 
 A health-education and personal wellness application: traditional healthcare knowledge with its safety and evidence intact, medicinal-plant safety, yoga and meditation, nutrition, personal tracking, reminders, emergency guidance, a live hospital locator and an AI assistant with a server-side multi-provider core.
