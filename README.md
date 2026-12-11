@@ -1,14 +1,57 @@
+![A pressed basil sprig and hand lens on an illustrated botanical field notebook](docs/artwork/cover.webp)
+
 # LIMITLESS
 
-[![Quality checks](https://github.com/svsramakrishnanaidu-rgb/limitless/actions/workflows/quality.yml/badge.svg)](https://github.com/svsramakrishnanaidu-rgb/limitless/actions/workflows/quality.yml)
+A health-education and personal wellness application with a searchable library, a device-local wellness log and a server-side AI assistant. The library keeps evidence notes and cautions alongside retrieved entries. Its educational content is separate from personal medical advice.
 
-**Beyond Boundaries. Towards Better Health.**
+[Try library search](#try-library-search) · [Search implementation](lib/ai/retrieval.ts) · [Engineering guide](ENGINEERING_GUIDE.md) · [Quality checks](.github/workflows/quality.yml)
 
-A health-education and personal wellness application: traditional healthcare knowledge with its safety and evidence intact, medicinal-plant safety, yoga and meditation, nutrition, personal tracking, reminders, emergency guidance, a live hospital locator and an AI assistant with a server-side multi-provider core.
+## How the assistant selects library context
 
-Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Motion, GSAP, Lucide and Recharts.
+~~~mermaid
+flowchart TD
+    Q["Reader question"] --> T["Extract unique search terms"]
+    T --> A["Score articles"]
+    T --> P["Score plants"]
+    A --> M{"Any positive scores?"}
+    P --> M
+    M -->|Yes| C["Select up to 3 articles and 2 plants"]
+    M -->|No| N["Provide no-match context"]
+    C --> B["Build the server prompt"]
+    N --> B
+~~~
 
----
+For a query with searchable terms, the lexical ranker compares at most 24 distinct terms. An article title match scores six points, a summary match three. For plants, a common-name match scores six, a scientific-name match five and a regional-name match three. A query with no usable terms returns empty context before scoring. [Ranking function](lib/ai/retrieval.ts) · [Prompt builder](lib/ai/prompt.ts)
+
+## Try library search
+
+With Node.js 22 and the locked dependencies installed, query the local catalog directly. No provider credentials or health records are needed.
+
+~~~sh
+npm ci
+npx --no-install vite-node examples/library-search.ts tulasi
+npm test
+~~~
+
+The example prints the query class and matching library sections. The default search includes *Tulasi / holy basil* from the plant catalog. Try `zzzz qqqq` to inspect the no-match message. [Example program](examples/library-search.ts) · [Retrieval tests](lib/ai/retrieval.test.ts)
+
+## Run the web app
+
+~~~sh
+npm run dev
+~~~
+
+Open `http://localhost:3000`. To use model-backed chat, configure the appropriate server variables from the [environment template](.env.example). The local search example runs independently of provider availability.
+
+| To explore | Start here |
+| --- | --- |
+| How a chat request reaches the server | [Chat route](app/api/ai/chat/route.ts) |
+| Provider selection and fallback | [AI core](lib/ai/core.ts) |
+| Source material and record structure | [Library content](lib/content) |
+| Wellness calculations | [Health tests](lib/health.test.ts) |
+
+<details>
+<summary>Full project reference, implementation notes and limitations</summary>
 
 ## Run it
 
@@ -258,3 +301,5 @@ Not performed: a full Playwright suite, cross-browser matrix, two-account data-i
 ## Engineering guide
 
 [Explore working mechanisms, architecture diagrams and acceptance criteria](ENGINEERING_GUIDE.md). The guide distinguishes documented functionality from proposed improvements and tests that still require execution.
+
+</details>
