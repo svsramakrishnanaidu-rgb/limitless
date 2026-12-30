@@ -1,6 +1,22 @@
-![A pressed basil sprig and hand lens on an illustrated botanical field notebook](docs/artwork/cover.webp)
-
 # LIMITLESS
+
+**Health education & wellness** · TypeScript · Next.js
+
+<table>
+<tr>
+<td width="48%" valign="top"><img src="docs/artwork/cover.webp" alt="A pressed basil sprig and hand lens on an illustrated botanical field notebook" width="100%"></td>
+<td width="52%" valign="top">
+<h3>Project overview</h3>
+<p>Educational application; not medical advice</p>
+<p>Try local library retrieval and inspect its evidence notes.</p>
+<p><a href="lib/ai/retrieval.ts">Retrieval logic</a> · <a href="lib/ai/retrieval.test.ts">Retrieval tests</a></p>
+<p><a href="ENGINEERING_GUIDE.md">Engineering notes</a> · <a href="https://github.com/svsramakrishnanaidu-rgb/limitless/actions">Build history</a></p>
+</td></tr>
+</table>
+
+[Library search](#try-library-search) · [Architecture](#architecture) · [Limitations](#known-limitations)
+
+---
 
 A health-education and personal wellness application with a searchable library, a device-local wellness log and a server-side AI assistant. The library keeps evidence notes and cautions alongside retrieved entries. Its educational content is separate from personal medical advice.
 
